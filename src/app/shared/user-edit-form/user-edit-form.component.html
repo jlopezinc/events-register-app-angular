@@ -2,7 +2,30 @@
 
 <mat-dialog-content>
   <form [formGroup]="userForm" class="edit-form">
-    
+
+    <!-- Payment & Status Section -->
+    <section class="form-section">
+      <h3>Pagamento e Estado</h3>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Informação de Pagamento</mat-label>
+        <textarea matInput formControlName="paymentInfo" rows="3" placeholder="Detalhes do pagamento"></textarea>
+      </mat-form-field>
+
+      <div class="paid-toggle">
+        <mat-slide-toggle formControlName="paid">
+          Pago
+        </mat-slide-toggle>
+      </div>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Comentário</mat-label>
+        <textarea matInput formControlName="comment" rows="3" placeholder="Comentários do administrador" enterkeyhint="done"></textarea>
+        <mat-icon matPrefix *ngIf="hasComment" color="warn">warning</mat-icon>
+        <mat-hint *ngIf="hasComment">Este utilizador tem um comentário de atenção</mat-hint>
+      </mat-form-field>
+    </section>
+
     <!-- Driver Information Section -->
     <section class="form-section">
       <h3>Informação do Condutor</h3>
@@ -102,29 +125,6 @@
         <mat-icon>add</mat-icon>
         Adicionar Convidado
       </button>
-    </section>
-
-    <!-- Payment & Status Section -->
-    <section class="form-section">
-      <h3>Pagamento e Estado</h3>
-      
-      <mat-form-field appearance="outline" class="full-width">
-        <mat-label>Informação de Pagamento</mat-label>
-        <textarea matInput formControlName="paymentInfo" rows="3" placeholder="Detalhes do pagamento"></textarea>
-      </mat-form-field>
-
-      <div class="paid-toggle">
-        <mat-slide-toggle formControlName="paid">
-          Pago
-        </mat-slide-toggle>
-      </div>
-
-      <mat-form-field appearance="outline" class="full-width">
-        <mat-label>Comentário</mat-label>
-        <textarea matInput formControlName="comment" rows="3" placeholder="Comentários do administrador" enterkeyhint="done"></textarea>
-        <mat-icon matPrefix *ngIf="hasComment" color="warn">warning</mat-icon>
-        <mat-hint *ngIf="hasComment">Este utilizador tem um comentário de atenção</mat-hint>
-      </mat-form-field>
     </section>
   </form>
 </mat-dialog-content>

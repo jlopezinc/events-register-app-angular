@@ -150,6 +150,7 @@ export class SearchComponent implements OnInit, OnDestroy {
     const dialogRef = this.dialog.open(UserEditFormComponent, {
       width: '600px',
       maxWidth: '90vw',
+      autoFocus: false,
       data: {
         user: this.currentUser,
         eventName: EVENT_NAME
