@@ -25,11 +25,17 @@
     [autostart]="true"
   ></zxing-scanner>
 
-  <ng-template [ngIf]="currentQrCodeValue.length > 0">
-    <div class="camera-actions">
+  <div class="camera-actions">
+    <ng-template [ngIf]="currentQrCodeValue.length > 0">
       <button mat-raised-button color="accent" (click)="getUserInContext()">Carregar no contexto</button>
+    </ng-template>
+
+    <div class="user-actions" *ngIf="currentUser.userEmail !== ''">
+      <button mat-button *ngIf="!currentUser.checkedIn && currentUser.paid" (click)="manualCheckInUser()">CHECK IN</button>
+      <button mat-button *ngIf="currentUser.checkedIn" (click)="cancelCheckInUser()">CANCELAR CHECK IN</button>
+      <button mat-button (click)="onEditUser()">EDITAR</button>
     </div>
-  </ng-template>
+  </div>
 </div>
 
 

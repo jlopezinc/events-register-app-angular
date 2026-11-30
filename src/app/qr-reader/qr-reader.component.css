@@ -22,3 +22,9 @@ zxing-scanner {
   flex-direction: column;
   gap: 0.5rem;
 }
+
+.user-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
