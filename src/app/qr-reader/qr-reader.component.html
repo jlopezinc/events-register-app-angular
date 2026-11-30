@@ -25,11 +25,24 @@
     [autostart]="true"
   ></zxing-scanner>
 
-  <ng-template [ngIf]="currentQrCodeValue.length > 0">
-    <div class="camera-actions">
+  <div class="camera-actions">
+    <ng-template [ngIf]="currentQrCodeValue.length > 0">
       <button mat-raised-button color="accent" (click)="getUserInContext()">Carregar no contexto</button>
-    </div>
-  </ng-template>
+    </ng-template>
+
+    <!-- Status cards -->
+    <app-check-in-status-cards
+      [liveMode]="liveMode"
+      [userNotFound]="userNotFound"
+      [alreadyCheckedIn]="alreadyCheckedIn"
+      [userHasComment]="userHasComment"
+      [currentUser]="currentUser"
+      [isLoading]="isLoading"
+      (clearSelectedUserEvent)="clearSelectedUser()"
+      (manualCheckInUserEvent)="manualCheckInUser()">
+      <span notFoundMessage>Email não encontrado/QR code não reconhecido!</span>
+    </app-check-in-status-cards>
+  </div>
 </div>
 
 
@@ -40,19 +53,6 @@
 <p *ngIf="isLoading">⌛ Loading...</p>
 
 <mat-divider></mat-divider>
-
-<!-- Status cards -->
-<app-check-in-status-cards
-  [liveMode]="liveMode"
-  [userNotFound]="userNotFound"
-  [alreadyCheckedIn]="alreadyCheckedIn"
-  [userHasComment]="userHasComment"
-  [currentUser]="currentUser"
-  [isLoading]="isLoading"
-  (clearSelectedUserEvent)="clearSelectedUser()"
-  (manualCheckInUserEvent)="manualCheckInUser()">
-  <span notFoundMessage>Email não encontrado/QR code não reconhecido!</span>
-</app-check-in-status-cards>
 
 <mat-divider></mat-divider>
 <ng-container *ngIf="currentUser.userEmail !== ''" class="mat-typography">
