@@ -9,3 +9,22 @@
 zxing-scanner {
   width: 50%;
 }
+
+.camera-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.camera-actions {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.user-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}

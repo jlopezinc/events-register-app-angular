@@ -1,0 +1,4 @@
+<button mat-button *ngIf="!user.checkedIn && user.paid" (click)="manualCheckIn()">CHECK IN</button>
+<button mat-button *ngIf="user.checkedIn" (click)="cancelCheckIn()">CANCELAR CHECK IN</button>
+<button mat-button (click)="editUser()">EDITAR</button>
+<button mat-button (click)="clearSelectedUser()">LIMPAR</button>

@@ -2,12 +2,6 @@
   <mat-slide-toggle class="example-margin" color="warn" (change)="onCameraSlideChange($event)" [checked]="scannerEnabled">
     Camara
   </mat-slide-toggle>
-
-  <ng-template [ngIf]="currentQrCodeValue.length > 0">
-    <div class="right">
-      <button mat-raised-button color="accent" (click)="getUserInContext()">Carregar no contexto</button>
-    </div>
-  </ng-template>
 </div>
 <mat-divider></mat-divider>
 
@@ -21,14 +15,29 @@
 
 <!-- For camera -->
 
-<zxing-scanner 
-  #action
-  [device]="selectedDevice"
-  [enable]="scannerEnabled"
-  (scanSuccess)="onScanSuccess($event)"
-  (camerasFound)="onCamerasFound($event)"
-  [autostart]="true"
-></zxing-scanner>
+<div class="camera-row">
+  <zxing-scanner 
+    #action
+    [device]="selectedDevice"
+    [enable]="scannerEnabled"
+    (scanSuccess)="onScanSuccess($event)"
+    (camerasFound)="onCamerasFound($event)"
+    [autostart]="true"
+  ></zxing-scanner>
+
+  <div class="camera-actions">
+    <ng-template [ngIf]="currentQrCodeValue.length > 0">
+      <button mat-raised-button color="accent" (click)="getUserInContext()">Carregar no contexto</button>
+    </ng-template>
+
+    <app-user-action-buttons class="user-actions" *ngIf="currentUser.userEmail !== ''" [user]="currentUser"
+      (manualCheckInEvent)="manualCheckInUser()"
+      (cancelCheckInEvent)="cancelCheckInUser()"
+      (editUserEvent)="onEditUser()"
+      (clearSelectedUserEvent)="clearSelectedUser()">
+    </app-user-action-buttons>
+  </div>
+</div>
 
 
 <!-- data  -->
