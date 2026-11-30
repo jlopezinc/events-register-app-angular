@@ -20,6 +20,9 @@ export class ReportsComponent {
   checkedInMotorcyclePercentage: number = 0;
   checkedInQuadPercentage: number = 0;
 
+  participantsCheckedInPercentage: number = 0;
+  participantsNotCheckedInPercentage: number = 0;
+
   paidPercentage: number = 0;
   paidCarPercentage: number = 0;
   paidMotorcyclePercentage: number = 0;
@@ -55,6 +58,12 @@ export class ReportsComponent {
           if (Number.isNaN(this.checkedInQuadPercentage)) {
             this.checkedInQuadPercentage = 0;
           }
+
+          this.participantsCheckedInPercentage = (this.counters.participantsCheckedIn / this.counters.totalParticipants) * 100;
+          if (Number.isNaN(this.participantsCheckedInPercentage)) {
+            this.participantsCheckedInPercentage = 0;
+          }
+          this.participantsNotCheckedInPercentage = 100 - this.participantsCheckedInPercentage;
 
           this.paidPercentage = this.counters.paid / this.counters.total * 100;
           if (Number.isNaN(this.paidPercentage)) {

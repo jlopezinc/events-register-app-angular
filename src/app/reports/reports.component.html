@@ -71,10 +71,10 @@
     <mat-divider *ngIf="showReconcilePanel"></mat-divider>
 
     <!-- Existing content -->
-    <h3 class="example-h3">Progresso check in - {{checkedInPercentage | number}}%</h3>
+    <h3 class="example-h3">Progresso check in (participantes) - {{participantsCheckedInPercentage | number}}%</h3>
 
     <section class="example-section">
-      <mat-progress-bar class="example-margin" color="accent" [value]="checkedInPercentage"></mat-progress-bar>
+      <mat-progress-bar class="example-margin" color="accent" [value]="participantsCheckedInPercentage"></mat-progress-bar>
     </section>
     <mat-divider></mat-divider>
     <table>
@@ -82,12 +82,20 @@
         <td><h5>Participantes</h5></td>
         <td>
           <mat-list>
-           <mat-list-item>Checked in: {{counters.participantsCheckedIn}}</mat-list-item>
-           <mat-list-item>Faltam: {{counters.participantsNotCheckedIn}}</mat-list-item>     
+           <mat-list-item>Total participantes: {{counters.totalParticipants}}</mat-list-item>
+           <mat-list-item>Já entraram: {{counters.participantsCheckedIn}} - {{participantsCheckedInPercentage | number}}%</mat-list-item>
+           <mat-list-item>Faltam entrar: {{counters.participantsNotCheckedIn}} - {{participantsNotCheckedInPercentage | number}}%</mat-list-item>
           </mat-list>
         </td>
       </tr>
       </table>
+
+    <h3 class="example-h3">Progresso check in (viaturas) - {{checkedInPercentage | number}}%</h3>
+
+    <section class="example-section">
+      <mat-progress-bar class="example-margin" color="accent" [value]="checkedInPercentage"></mat-progress-bar>
+    </section>
+    <mat-divider></mat-divider>
    
     <section class="example-section">
       <mat-list>
@@ -99,7 +107,7 @@
         <mat-list-item>Total quads checked in: {{counters.checkedInQuad}} -
           {{checkedInQuadPercentage | number}}%</mat-list-item>
         <mat-list-item>Total inscritos: {{counters.total}}</mat-list-item>
-        <mat-list-item>Faltam check in (inscrições) : {{counters.total - counters.checkedInCar - counters.checkedInMotorcycle - counters.checkedInQuad}}</mat-list-item>
+        <mat-list-item>Faltam check in (viaturas): {{counters.total - counters.checkedInCar - counters.checkedInMotorcycle - counters.checkedInQuad}}</mat-list-item>
       </mat-list>
     </section>
 
