@@ -35,7 +35,7 @@ Run `ng build` to build the project. The build artifacts will be stored in the `
 
 ### Event build configuration
 
-The event name is centralized in `src/environments/environment.ts` and defaults to `motorizadas2026`.
+The event name is centralized in `src/environments/environment.ts` and defaults to `ttamigosnatal2026`.
 
 You can build with a specific event configuration:
 

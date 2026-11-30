@@ -1,3 +1,3 @@
 export const environment = {
-  eventName: 'motorizadas2026'
+  eventName: 'ttamigosnatal2026'
 };
