@@ -2,7 +2,7 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { UserModel } from '../../events-register-api.service';
 
 /**
- * Renders the standard user action buttons (CHECK IN, CANCELAR CHECK IN, EDITAR)
+ * Renders the standard user action buttons (CHECK IN, CANCELAR CHECK IN, EDITAR, LIMPAR)
  * for the bound user and emits an event when each is clicked.
  */
 @Component({
@@ -16,6 +16,7 @@ export class UserActionButtonsComponent {
   @Output() public manualCheckInEvent = new EventEmitter<void>();
   @Output() public cancelCheckInEvent = new EventEmitter<void>();
   @Output() public editUserEvent = new EventEmitter<void>();
+  @Output() public clearSelectedUserEvent = new EventEmitter<void>();
 
   public manualCheckIn(): void {
     this.manualCheckInEvent.emit();
@@ -27,5 +28,9 @@ export class UserActionButtonsComponent {
 
   public editUser(): void {
     this.editUserEvent.emit();
+  }
+
+  public clearSelectedUser(): void {
+    this.clearSelectedUserEvent.emit();
   }
 }

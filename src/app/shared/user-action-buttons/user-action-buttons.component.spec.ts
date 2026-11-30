@@ -49,4 +49,11 @@ describe('UserActionButtonsComponent', () => {
     editButton.click();
     expect(component.editUserEvent.emit).toHaveBeenCalled();
   });
+
+  it('should emit clearSelectedUserEvent when LIMPAR is clicked', () => {
+    spyOn(component.clearSelectedUserEvent, 'emit');
+    const clearButton = buttons().find(b => b.textContent?.includes('LIMPAR')) as HTMLButtonElement;
+    clearButton.click();
+    expect(component.clearSelectedUserEvent.emit).toHaveBeenCalled();
+  });
 });

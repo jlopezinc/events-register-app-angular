@@ -70,8 +70,8 @@
     <app-user-action-buttons [user]="user"
       (manualCheckInEvent)="manualCheckInUser()"
       (cancelCheckInEvent)="cancelCheckInUser()"
-      (editUserEvent)="editUser()">
+      (editUserEvent)="editUser()"
+      (clearSelectedUserEvent)="clearSelectedUser()">
     </app-user-action-buttons>
-    <button mat-button (click)="clearSelectedUser()">LIMPAR</button>
   </mat-card-actions>
 </mat-card>

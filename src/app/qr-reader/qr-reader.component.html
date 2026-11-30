@@ -33,7 +33,8 @@
     <app-user-action-buttons class="user-actions" *ngIf="currentUser.userEmail !== ''" [user]="currentUser"
       (manualCheckInEvent)="manualCheckInUser()"
       (cancelCheckInEvent)="cancelCheckInUser()"
-      (editUserEvent)="onEditUser()">
+      (editUserEvent)="onEditUser()"
+      (clearSelectedUserEvent)="clearSelectedUser()">
     </app-user-action-buttons>
   </div>
 </div>
