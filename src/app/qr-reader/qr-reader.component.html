@@ -30,11 +30,11 @@
       <button mat-raised-button color="accent" (click)="getUserInContext()">Carregar no contexto</button>
     </ng-template>
 
-    <div class="user-actions" *ngIf="currentUser.userEmail !== ''">
-      <button mat-button *ngIf="!currentUser.checkedIn && currentUser.paid" (click)="manualCheckInUser()">CHECK IN</button>
-      <button mat-button *ngIf="currentUser.checkedIn" (click)="cancelCheckInUser()">CANCELAR CHECK IN</button>
-      <button mat-button (click)="onEditUser()">EDITAR</button>
-    </div>
+    <app-user-action-buttons class="user-actions" *ngIf="currentUser.userEmail !== ''" [user]="currentUser"
+      (manualCheckInEvent)="manualCheckInUser()"
+      (cancelCheckInEvent)="cancelCheckInUser()"
+      (editUserEvent)="onEditUser()">
+    </app-user-action-buttons>
   </div>
 </div>
 

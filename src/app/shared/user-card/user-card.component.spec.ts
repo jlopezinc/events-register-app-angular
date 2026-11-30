@@ -9,6 +9,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { MatChipsModule } from '@angular/material/chips';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { UserActionButtonsComponent } from '../user-action-buttons/user-action-buttons.component';
 
 describe('UserCardComponent', () => {
   let component: UserCardComponent;
@@ -16,7 +17,7 @@ describe('UserCardComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [UserCardComponent],
+      declarations: [UserCardComponent, UserActionButtonsComponent],
       imports: [
         MatCardModule,
         MatListModule,
