@@ -133,8 +133,13 @@
   <button mat-button (click)="onCancel()" [disabled]="isLoading">
     Cancelar
   </button>
+  <button mat-stroked-button color="accent" *ngIf="canCheckIn" (click)="onCheckIn()"
+          [disabled]="isLoading || userForm.invalid">
+    <mat-spinner *ngIf="isCheckingIn" diameter="20" style="display: inline-block; margin-right: 8px;"></mat-spinner>
+    Fazer Check-in
+  </button>
   <button mat-raised-button color="primary" (click)="onSave()" [disabled]="isLoading || userForm.invalid">
-    <mat-spinner *ngIf="isLoading" diameter="20" style="display: inline-block; margin-right: 8px;"></mat-spinner>
+    <mat-spinner *ngIf="isLoading && !isCheckingIn" diameter="20" style="display: inline-block; margin-right: 8px;"></mat-spinner>
     Guardar
   </button>
 </mat-dialog-actions>

@@ -3,6 +3,7 @@ import { FormBuilder, FormGroup, FormArray, Validators } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { EventsRegisterApiService, UserModel, People } from '../../events-register-api.service';
+import { CheckInModeService } from '../check-in-mode.service';
 import { Subscription } from 'rxjs';
 
 export interface UserEditDialogData {
@@ -19,6 +20,7 @@ export interface UserEditDialogData {
 export class UserEditFormComponent implements OnInit, OnDestroy {
   userForm!: FormGroup;
   isLoading = false;
+  isCheckingIn = false;
   vehicleTypes = ['car', 'motorcycle', 'quad'];
   guestTypes = ['driver', 'guest'];
   private subscriptions: Subscription[] = [];
@@ -31,6 +33,7 @@ export class UserEditFormComponent implements OnInit, OnDestroy {
     private dialogRef: MatDialogRef<UserEditFormComponent>,
     @Inject(MAT_DIALOG_DATA) public data: UserEditDialogData,
     private apiService: EventsRegisterApiService,
+    private checkInModeService: CheckInModeService,
     private snackBar: MatSnackBar
   ) {}
 
@@ -131,10 +134,96 @@ export class UserEditFormComponent implements OnInit, OnDestroy {
     }
 
     this.isLoading = true;
+    const updatedUser = this.buildUpdatedUser();
+
+    const sub = this.apiService.updateUser(
+      this.data.user.userEmail,
+      this.data.eventName,
+      updatedUser
+    ).subscribe({
+      next: (response) => {
+        this.isLoading = false;
+        this.snackBar.open('Utilizador atualizado com sucesso!', 'Fechar', {
+          duration: 3000
+        });
+        this.dialogRef.close({ success: true, user: response });
+      },
+      error: (error) => {
+        this.isLoading = false;
+        this.snackBar.open('Erro ao atualizar utilizador. Tente novamente.', 'Fechar', {
+          duration: 3000
+        });
+        console.error('Error updating user:', error);
+      }
+    });
+
+    this.subscriptions.push(sub);
+  }
+
+  /**
+   * Saves the current edits and, if the record is eligible, checks the user in
+   * so both actions can be performed in a single flow from the search panel.
+   */
+  public onCheckIn(): void {
+    if (this.userForm.invalid) {
+      this.snackBar.open('Por favor, preencha todos os campos obrigatórios.', 'Fechar', {
+        duration: 3000
+      });
+      return;
+    }
+
+    this.isLoading = true;
+    this.isCheckingIn = true;
+
+    const sub = this.apiService.updateUser(
+      this.data.user.userEmail,
+      this.data.eventName,
+      this.buildUpdatedUser()
+    ).subscribe({
+      next: () => {
+        // Edits are saved; now check the record in.
+        this.performCheckIn();
+      },
+      error: (error) => {
+        this.isLoading = false;
+        this.isCheckingIn = false;
+        this.snackBar.open('Erro ao atualizar utilizador. Tente novamente.', 'Fechar', {
+          duration: 3000
+        });
+        console.error('Error updating user:', error);
+      }
+    });
+
+    this.subscriptions.push(sub);
+  }
+
+  private performCheckIn(): void {
+    const sub = this.checkInModeService
+      .performCheckIn(this.data.user.userEmail, this.data.eventName, true)
+      .subscribe(result => {
+        this.isLoading = false;
+        this.isCheckingIn = false;
+
+        if (result.success) {
+          this.snackBar.open('Utilizador atualizado e check-in efetuado!', 'Fechar', {
+            duration: 3000
+          });
+        } else {
+          this.snackBar.open('Utilizador atualizado, mas não foi possível efetuar o check-in.', 'Fechar', {
+            duration: 3000
+          });
+        }
+
+        this.dialogRef.close({ success: true, user: result.user, checkedIn: result.success });
+      });
+
+    this.subscriptions.push(sub);
+  }
+
+  private buildUpdatedUser(): UserModel {
     const formValue = this.userForm.value;
-    
-    // Build updated user model
-    const updatedUser: UserModel = {
+
+    return {
       ...this.data.user,
       vehicleType: formValue.vehicleType,
       paid: formValue.paid,
@@ -164,29 +253,14 @@ export class UserEditFormComponent implements OnInit, OnDestroy {
         comment: formValue.comment || undefined
       }
     };
+  }
 
-    const sub = this.apiService.updateUser(
-      this.data.user.userEmail,
-      this.data.eventName,
-      updatedUser
-    ).subscribe({
-      next: (response) => {
-        this.isLoading = false;
-        this.snackBar.open('Utilizador atualizado com sucesso!', 'Fechar', {
-          duration: 3000
-        });
-        this.dialogRef.close({ success: true, user: response });
-      },
-      error: (error) => {
-        this.isLoading = false;
-        this.snackBar.open('Erro ao atualizar utilizador. Tente novamente.', 'Fechar', {
-          duration: 3000
-        });
-        console.error('Error updating user:', error);
-      }
-    });
-
-    this.subscriptions.push(sub);
+  /**
+   * Whether the check-in action is available for this record.
+   * Shown only for records that are paid (per the current form) and not checked in.
+   */
+  get canCheckIn(): boolean {
+    return !this.data.user.checkedIn && !!this.userForm?.get('paid')?.value;
   }
 
   private setupMobileKeyboardHandling(): void {
