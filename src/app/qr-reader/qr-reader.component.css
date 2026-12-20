@@ -28,3 +28,15 @@ zxing-scanner {
   flex-direction: column;
   align-items: flex-start;
 }
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 0;
+}
+
+.loading-container p {
+  margin: 0;
+  color: rgba(0, 0, 0, 0.54);
+}

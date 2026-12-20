@@ -40,6 +40,12 @@
 </div>
 
 
+<!-- Spinner shown while waiting for the backend response after a QR read -->
+<div *ngIf="userLoading" class="loading-container">
+  <mat-spinner diameter="40" color="accent"></mat-spinner>
+  <p>A carregar utilizador...</p>
+</div>
+
 <!-- data  -->
 <mat-divider></mat-divider>
 
@@ -55,7 +61,7 @@
   [alreadyCheckedIn]="alreadyCheckedIn"
   [userHasComment]="userHasComment"
   [currentUser]="currentUser"
-  [isLoading]="isLoading"
+  [isLoading]="isLoading || userLoading"
   (clearSelectedUserEvent)="clearSelectedUser()"
   (manualCheckInUserEvent)="manualCheckInUser()">
   <span notFoundMessage>Email não encontrado/QR code não reconhecido!</span>
