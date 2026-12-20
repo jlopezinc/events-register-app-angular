@@ -55,6 +55,7 @@ export class QrReaderComponent implements OnInit, OnDestroy {
   selectedDevice: MediaDeviceInfo | undefined;
   scannerEnabled = true;
   isLoading = true;
+  userLoading = false;
 
   ngOnInit(): void {
     // Subscribe to the shared check-in mode state
@@ -136,27 +137,42 @@ export class QrReaderComponent implements OnInit, OnDestroy {
     this.userNotFound = false;
     this.alreadyCheckedIn = false;
     this.userHasComment = false;
+    this.userLoading = false;
   }
 
   private getUserFromApi(email: string) {
     this.currentUser = new UserModel();
+    this.userLoading = true;
     this.checkInModeService.getUserWithState(email, EVENT_NAME)
-      .subscribe(result => {
-        this.currentUser = result.user;
-        this.userNotFound = result.userNotFound;
-        this.alreadyCheckedIn = result.alreadyCheckedIn;
-        this.userHasComment = result.userHasComment;
+      .subscribe({
+        next: result => {
+          this.userLoading = false;
+          this.currentUser = result.user;
+          this.userNotFound = result.userNotFound;
+          this.alreadyCheckedIn = result.alreadyCheckedIn;
+          this.userHasComment = result.userHasComment;
+        },
+        error: () => {
+          this.userLoading = false;
+        }
       });
   }
 
 
   private checkInUser(email: string, overrideComment: boolean) {
+    this.userLoading = true;
     this.checkInModeService.performCheckIn(email, EVENT_NAME, overrideComment)
-      .subscribe(result => {
-        this.currentUser = result.user;
-        this.userNotFound = result.userNotFound;
-        this.alreadyCheckedIn = result.alreadyCheckedIn;
-        this.userHasComment = result.userHasComment;
+      .subscribe({
+        next: result => {
+          this.userLoading = false;
+          this.currentUser = result.user;
+          this.userNotFound = result.userNotFound;
+          this.alreadyCheckedIn = result.alreadyCheckedIn;
+          this.userHasComment = result.userHasComment;
+        },
+        error: () => {
+          this.userLoading = false;
+        }
       });
   }
 
