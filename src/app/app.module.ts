@@ -37,6 +37,7 @@ import { RouterModule } from '@angular/router';
 import { QrReaderComponent } from './qr-reader/qr-reader.component';
 import { ReportsComponent } from './reports/reports.component';
 import { SearchComponent } from './search/search.component';
+import { ReconciliationComponent } from './reconciliation/reconciliation.component';
 import { UserCardComponent } from './shared/user-card/user-card.component';
 import { UserActionButtonsComponent } from './shared/user-action-buttons/user-action-buttons.component';
 import { UserEditFormComponent } from './shared/user-edit-form/user-edit-form.component';
@@ -52,7 +53,8 @@ Amplify.configure(awsconfig);
         UserEditFormComponent,
         CheckInStatusCardsComponent,
         ReportsComponent,
-        SearchComponent
+        SearchComponent,
+        ReconciliationComponent
     ],
     bootstrap: [AppComponent], imports: [BrowserModule,
         AmplifyAuthenticatorModule,
@@ -82,6 +84,7 @@ Amplify.configure(awsconfig);
             { path: 'camera', component: QrReaderComponent },
             { path: 'reports', component: ReportsComponent },
             { path: 'search', component: SearchComponent },
+            { path: 'reconcile', component: ReconciliationComponent },
             { path: '', redirectTo: '/search', pathMatch: 'full' }
         ], { enableTracing: false })], providers: [
         AuthInterceptor,
