@@ -1,8 +1,17 @@
 import { Injectable } from '@angular/core';
-import { HttpErrorResponse, HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
+import { Observable } from 'rxjs';
+import { MatchingCandidate, MatchingCandidateMatchFactor } from './models/matching-candidate.model';
+import { ReceiptOcr } from './models/receipt-ocr.model';
+import { BankTransferBlock } from './models/bank-transfer-block.model';
+import { Counters } from './models/counters.model';
+import { ReconcileCountersResponse } from './models/reconcile-counters-response.model';
+import { ConfirmPaymentRequest } from './models/confirm-payment-request.model';
+import { ConfirmPaymentResponse } from './models/confirm-payment-response.model';
 
+export { Counters, ReconcileCountersResponse };
 
 export class UserModel {
   eventName: string = "";
@@ -11,9 +20,11 @@ export class UserModel {
   checkedIn: boolean = false;
   vehicleType: string = "";
   metadata: Metadata = new Metadata();
+  transferId: string = "";
+  alternativeHolder: string = "";
+  originalEmail: string = "";
+  confirmationConfidence: string = "";
 }
-
-
 
 export class Metadata {
   vehicle: Vehicle = new Vehicle();
@@ -23,6 +34,7 @@ export class Metadata {
   paidAt: Date | undefined;
   checkIn: CheckIn = new CheckIn();
   paymentInfo: PaymentInfo = new PaymentInfo();
+  receiptOcr: ReceiptOcr | undefined;
   comment: string | undefined;
   changeHistory: ChangeHistoryEntry[] = [];
 }
@@ -38,6 +50,10 @@ export class PaymentInfo {
   byWho: string = "";
   confirmedAt: Date | undefined;
   paymentFile: string = "";
+  transferId: string = "";
+  alternativeHolder: string = "";
+  originalEmail: string = "";
+  confirmationConfidence: string = "";
 }
 
 export class People {
@@ -59,41 +75,18 @@ export class ChangeHistoryEntry {
   description: string = "";
 }
 
-export class Counters {
-  total: number = 0;
-  totalCar: number = 0;
-  totalMotorcycle: number = 0;
-  totalQuad: number = 0;
-  totalParticipants: number = 0;
-  paid: number = 0;
-  paidCar: number = 0;
-  paidMotorcycle: number = 0;
-  paidQuad: number = 0;
-  checkedIn: number = 0;
-  checkedInCar: number = 0;
-  checkedInMotorcycle: number = 0;
-  checkedInQuad: number = 0;
-  participantsCheckedIn: number = 0;
-  participantsNotCheckedIn: number = 0;
-}
-
-export interface ReconcileCountersResponse {
-  eventId: string;
-  status: string;
-  before: Counters;
-  after: Counters;
-  message: string;
-}
 
 @Injectable({
   providedIn: 'root'
 })
 export class EventsRegisterApiService {
 
-
   constructor(private http: HttpClient) { }
 
   api = 'https://3692kus1h1.execute-api.eu-north-1.amazonaws.com';
+
+
+  // ===== USER & CHECK-IN =====
 
   getUser(email: string, eventName: string) {
     return this.http.get<UserModel>(this.api + '/v1/' + eventName + '/' + email)
@@ -132,7 +125,34 @@ export class EventsRegisterApiService {
       .pipe(catchError(this.handleError));
   }
 
+  // ===== NEW: CONFIRM PAYMENT =====
 
+  confirmPayment(email: string, eventName: string, request: ConfirmPaymentRequest): Observable<ConfirmPaymentResponse> {
+    return this.http.post<ConfirmPaymentResponse>(this.api + '/v2/' + eventName + '/' + email + '/confirm-payment', request)
+      .pipe(catchError(this.handleError));
+  }
+
+  // ===== NEW: MATCHING =====
+
+  listUsers(eventName: string): Observable<UserModel[]> {
+    return this.http.get<UserModel[]>(this.api + '/v2/' + eventName + '/users')
+      .pipe(catchError(this.handleError));
+  }
+
+  analyzeStatement(eventName: string, csvContent: string): Observable<BankTransferBlock[]> {
+    return this.http.post<BankTransferBlock[]>(this.api + '/v2/' + eventName + '/statement/analyze', csvContent, {
+      headers: { 'Content-Type': 'text/plain' }
+    }).pipe(catchError(this.handleError));
+  }
+
+  // ===== NEW: RECEIPT OCR PROCESSING =====
+
+  processReceiptOcr(email: string, eventName: string): Observable<UserModel> {
+    return this.http.post<UserModel>(this.api + '/v2/' + eventName + '/' + email + '/process-receipt', null)
+      .pipe(catchError(this.handleError));
+  }
+
+  // ===== ERROR HANDLER =====
 
   private handleError(error: HttpErrorResponse) {
     if (error.error instanceof ErrorEvent) {
@@ -140,7 +160,6 @@ export class EventsRegisterApiService {
       console.error('An error occurred:', error.error.message);
     } else {
       // The backend returned an unsuccessful response code.
-      // The response body may contain clues as to what went wrong,
       console.error(
         `Backend returned code ${error.status}, ` +
         `body was: ${error.error}`);

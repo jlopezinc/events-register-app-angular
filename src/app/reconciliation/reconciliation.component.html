@@ -1,0 +1,61 @@
+<div class="reconciliation-container">
+  <h2>Reconciliação de pagamentos</h2>
+
+  <p>Importe o extrato bancário (CSV) e reveja os candidatos de matching.</p>
+
+  <div class="upload-row">
+    <input type="file" accept=".csv,.txt" (change)="onFileSelected($event)" />
+    <button mat-raised-button color="primary" (click)="analyze()" [disabled]="isLoading">Analisar extrato</button>
+  </div>
+
+  <textarea class="csv-input" rows="6" placeholder="Ou cole aqui o CSV do extrato..."
+            [(ngModel)]="csvContent"></textarea>
+
+  <p *ngIf="isLoading">A analisar...</p>
+  <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+  <p class="success" *ngIf="confirmMessage">{{ confirmMessage }}</p>
+
+  <div *ngFor="let block of blocks; trackBy: trackByBlock" class="block-card"
+       [class.used]="block.isUsed" [class.duplicate]="block.isDuplicate" [class.fraction]="block.isFractionLine">
+    <div class="block-header">
+      <span class="amount">{{ block.montante }} €</span>
+      <span class="date">{{ block.data | date:'dd/MM/yyyy' }}</span>
+      <span class="ordenante">{{ block.nomeOrdenante }}</span>
+      <span *ngIf="block.isDuplicate" class="badge dup">DUPLICADO</span>
+      <span *ngIf="block.isFractionLine" class="badge frac">FRAÇÃO</span>
+      <span *ngIf="block.isUsed" class="badge used">USADO</span>
+    </div>
+
+    <div *ngIf="block.candidates && block.candidates.length > 0">
+      <table class="candidates">
+        <thead>
+          <tr>
+            <th>Inscrição</th>
+            <th>Condutor</th>
+            <th>Score</th>
+            <th>Confiança</th>
+            <th>Fator</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let c of block.candidates">
+            <td>{{ c.email }}</td>
+            <td>{{ c.driverName }}</td>
+            <td>{{ c.score }}</td>
+            <td>{{ c.confidenceLevel }}</td>
+            <td>{{ c.matchFactor }}</td>
+            <td>
+              <button mat-stroked-button color="primary"
+                      [disabled]="confirmingKey === (block.data + '|' + block.montante + '|' + c.email)"
+                      (click)="confirm(block, c)">Confirmar</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div *ngIf="!block.candidates || block.candidates.length === 0" class="no-match">
+      SEM_MATCH — sem candidatos
+    </div>
+  </div>
+</div>

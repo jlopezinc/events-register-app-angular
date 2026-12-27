@@ -1,0 +1,18 @@
+.reconciliation-container { padding: 16px; }
+.upload-row { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
+.csv-input { width: 100%; font-family: monospace; margin-bottom: 16px; }
+.error { color: #b00020; }
+.success { color: #1b5e20; }
+.block-card { border: 1px solid #ddd; border-radius: 6px; padding: 10px; margin-bottom: 12px; }
+.block-card.duplicate { opacity: 0.6; }
+.block-card.fraction { background: #fff8e1; }
+.block-card.used { background: #e8f5e9; }
+.block-header { display: flex; gap: 12px; align-items: center; margin-bottom: 8px; }
+.amount { font-weight: bold; }
+.badge { font-size: 11px; padding: 1px 6px; border-radius: 4px; }
+.badge.dup { background: #ffcdd2; }
+.badge.frac { background: #ffe0b2; }
+.badge.used { background: #c8e6c9; }
+.candidates { width: 100%; border-collapse: collapse; }
+.candidates th, .candidates td { border: 1px solid #eee; padding: 4px 8px; text-align: left; }
+.no-match { color: #c62828; }

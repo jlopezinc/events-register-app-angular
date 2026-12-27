@@ -1,0 +1,32 @@
+<div class="matching-candidates-container">
+  <h2>Matching Candidates</h2>
+
+  <div *ngIf="isLoading" class="loading">Loading...</div>
+
+  <div *ngIf="candidates.length > 0">
+    <table>
+      <thead>
+        <tr>
+          <th>Email</th>
+          <th>Score</th>
+          <th>Confiança</th>
+          <th>Nível</th>
+          <th>Match</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let c of candidates">
+          <td>{{c.email}}</td>
+          <td>{{c.score}}</td>
+          <td>{{c.confidenceLevel}}</td>
+          <td>{{c.confidenceLevel}}</td>
+          <td>{{c.matchFactor}}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="candidates.length === 0">
+    <p>No matching candidates found.</p>
+  </div>
+</div>
